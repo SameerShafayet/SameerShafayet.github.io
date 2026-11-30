@@ -357,15 +357,6 @@ nav {
   line-height: 1.3;
 }
 
-.section-subtitle {
-  font-size: 0.72rem;
-  font-family: var(--sans);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
 /* ── HOME / BIO SECTION ── */
 #home {
   padding-top: 2.8rem;
@@ -547,10 +538,19 @@ nav {
   border-radius: 6px;
   border: 1px solid var(--border);
   overflow: hidden;
-  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  background: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.pub-thumb img,
+.pub-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #ffffff;
+  display: block;
 }
 
 .pub-thumb-placeholder {
@@ -645,27 +645,30 @@ nav {
 
 .pub-links {
   display: flex;
-  gap: 0.45rem;
+  gap: 0.35rem;
   flex-wrap: wrap;
-  margin-top: 0.35rem;
+  align-items: center;
+  margin-top: 0.4rem;
 }
 
 .pub-link, .pub-toggle-btn {
   font-family: var(--sans);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 500;
   color: var(--accent);
   background: var(--surface-alt);
   text-decoration: none;
-  padding: 0.24rem 0.65rem;
+  padding: 0.16rem 0.46rem;
   border: 1px solid var(--border);
   border-radius: 4px;
   transition: all 0.15s;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.22rem;
   letter-spacing: 0.01em;
+  white-space: nowrap;
+  line-height: 1.4;
 }
 
 .pub-link:hover, .pub-toggle-btn:hover {
@@ -930,6 +933,12 @@ nav {
   background: rgba(2, 132, 199, 0.08);
   color: #0369a1;
   border: 1px solid rgba(2, 132, 199, 0.2);
+}
+
+.cat-swe {
+  background: rgba(16, 185, 129, 0.08);
+  color: #047857;
+  border: 1px solid rgba(16, 185, 129, 0.2);
 }
 
 .project-subtitle {
@@ -1383,18 +1392,14 @@ footer a:hover {
     <section class="section" id="publications">
       <div class="section-header">
         <div class="section-title">Publications</div>
-        <div class="section-subtitle">Peer-Reviewed Papers &amp; Preprints</div>
       </div>
       <div class="pub-list">
 
         <!-- PUB 1: WACV 2026 -->
         <article class="pub-item">
-          <div class="pub-thumb">
-            <div class="pub-thumb-placeholder">
-              <div class="thumb-icon">📄</div>
-              VLSRB / WACV
-            </div>
-          </div>
+          <a class="pub-thumb" href="https://openaccess.thecvf.com/content/WACV2026/papers/Latif_Enhancing_Vision_Language_Corruption_Robustness_using_Cross-Distribution__Prompted_Denoisers_WACV_2026_paper.pdf" target="_blank" title="View Paper on CVF">
+            <img src="assets/wacv2026.png" alt="VLSRB Framework - WACV 2026" class="pub-thumb-img" />
+          </a>
           <div class="pub-body">
             <div class="pub-venue">
               <span class="pub-venue-name">IEEE/CVF WACV 2026</span>
@@ -1409,9 +1414,9 @@ footer a:hover {
               Introduces the VLSRB benchmark spanning 36 multimodal corruptions and a modular MoE-inspired routing denoiser yielding up to 5.5% overall accuracy gains.
             </div>
             <div class="pub-links">
-              <a class="pub-link" href="https://openaccess.thecvf.com/content/WACV2026/papers/Latif_Enhancing_Vision_Language_Corruption_Robustness_using_Cross-Distribution__Prompted_Denoisers_WACV_2026_paper.pdf" target="_blank">PDF (CVF)</a>
+              <a class="pub-link" href="https://openaccess.thecvf.com/content/WACV2026/papers/Latif_Enhancing_Vision_Language_Corruption_Robustness_using_Cross-Distribution__Prompted_Denoisers_WACV_2026_paper.pdf" target="_blank">Paper</a>
               <a class="pub-link" href="https://doi.org/10.1109/WACV61042.2026.00558" target="_blank">DOI</a>
-              <a class="pub-link" href="https://github.com/farhanishmam/VLMDenoising" target="_blank">Code (GitHub)</a>
+              <a class="pub-link" href="https://github.com/farhanishmam/VLMDenoising" target="_blank">Code</a>
               <a class="pub-link" href="https://drive.google.com/file/d/1qwGamel7X5N0R3prL2zec34EmWkUhHd4/view" target="_blank">Poster</a>
               <a class="pub-link" href="https://www.youtube.com/watch?v=aoflhsRlwK4&feature=youtu.be" target="_blank">Video</a>
               <button class="pub-toggle-btn" type="button" onclick="toggleDrawer('abs-wacv26', this)">Abstract ▾</button>
@@ -1434,14 +1439,14 @@ footer a:hover {
     <section class="section" id="projects">
       <div class="section-header">
         <div class="section-title">Projects</div>
-        <div class="section-subtitle">Major Projects</div>
       </div>
 
       <!-- Category Filter Tabs -->
       <div class="project-filters">
         <button class="filter-btn active" data-filter="all">All Projects</button>
-        <button class="filter-btn" data-filter="research">AI &amp; Research</button>
-        <button class="filter-btn" data-filter="qa">Software &amp; QA</button>
+        <button class="filter-btn" data-filter="research">Research</button>
+        <button class="filter-btn" data-filter="qa">Test Automation</button>
+        <button class="filter-btn" data-filter="swe">SWE</button>
       </div>
 
       <div class="projects-grid">
@@ -1451,7 +1456,7 @@ footer a:hover {
           <div>
             <div class="project-header-row">
               <div class="project-title">VLMDenoising &amp; VLSRB Benchmark</div>
-              <span class="project-category-badge cat-research">AI &amp; Research</span>
+              <span class="project-category-badge cat-research">Research</span>
             </div>
             <div class="project-subtitle">Multimodal Corruption Robustness Framework</div>
             <p class="project-desc">
@@ -1478,7 +1483,7 @@ footer a:hover {
           <div>
             <div class="project-header-row">
               <div class="project-title">Enterprise QA Automation Framework</div>
-              <span class="project-category-badge cat-qa">Software &amp; QA</span>
+              <span class="project-category-badge cat-qa">Test Automation</span>
             </div>
             <div class="project-subtitle">Playwright + Java Test Automation Architecture</div>
             <p class="project-desc">
@@ -1500,6 +1505,61 @@ footer a:hover {
           </div>
         </div>
 
+        <!-- PROJECT 3: ARTIZO -->
+        <div class="project-card" data-category="swe">
+          <div>
+            <div class="project-header-row">
+              <div class="project-title">ARTIZO</div>
+              <span class="project-category-badge cat-swe">SWE</span>
+            </div>
+            <div class="project-subtitle">Freelance Marketplace &amp; Service Platform</div>
+            <p class="project-desc">
+              Full-stack freelancing web platform built on an MVC pattern connecting clients with independent service talent. Features dynamic talent showcases, portfolio bio presentations, rating and review systems, user media management, and online payment integration via SSLCommerz.
+            </p>
+          </div>
+          <div>
+            <div class="project-tags">
+              <span class="project-tag">Node.js</span>
+              <span class="project-tag">Express.js</span>
+              <span class="project-tag">MySQL</span>
+              <span class="project-tag">JavaScript</span>
+              <span class="project-tag">Bootstrap</span>
+              <span class="project-tag">SSLCommerz</span>
+              <span class="project-tag">MVC</span>
+            </div>
+            <div class="project-links">
+              <a class="project-link" href="https://github.com/SameerShafayet/ARTIZO" target="_blank">⌥ GitHub Repo ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT 4: OIKKO -->
+        <div class="project-card" data-category="swe">
+          <div>
+            <div class="project-header-row">
+              <div class="project-title">OIKKO (ঐক্য)</div>
+              <span class="project-category-badge cat-swe">SWE</span>
+            </div>
+            <div class="project-subtitle">Community Crowdfunding &amp; Donation Platform</div>
+            <p class="project-desc">
+              Community-driven fundraising platform enabling campaigns for medical, educational, and emergency relief. Features multi-metric campaign discovery (sorting by funds raised, donors, and followers), social engagement (likes and follows), automated notification dispatch, dedicated administrative moderation, and digital donations via SSLCommerz.
+            </p>
+          </div>
+          <div>
+            <div class="project-tags">
+              <span class="project-tag">Node.js</span>
+              <span class="project-tag">Express.js</span>
+              <span class="project-tag">MySQL</span>
+              <span class="project-tag">REST APIs</span>
+              <span class="project-tag">Bootstrap</span>
+              <span class="project-tag">SSLCommerz</span>
+            </div>
+            <div class="project-links">
+              <a class="project-link" href="https://github.com/SameerShafayet/OIKKO" target="_blank">⌥ GitHub Repo ↗</a>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -1507,7 +1567,6 @@ footer a:hover {
     <section class="section" id="experience">
       <div class="section-header">
         <div class="section-title">Experience</div>
-        <div class="section-subtitle">Industry &amp; Research Roles</div>
       </div>
       <div class="exp-list">
 
@@ -1515,14 +1574,16 @@ footer a:hover {
         <div class="exp-item">
           <div class="exp-years">Oct 2025<br/>— Present</div>
           <div>
-            <div class="exp-role">Associate Software Engineer, QA</div>
+            <div class="exp-role">Software Quality Engineer</div>
             <div class="exp-org"><a href="https://therapbd.com/" target="_blank">Therap (BD) Ltd.</a></div>
             <div class="exp-desc">
-              Developing automation testing frameworks and ensuring rigorous quality standards for cloud-based healthcare service platforms.
               <ul class="exp-bullets">
-                <li>Designed and automated scalable UI and API regression test suites using <strong>Playwright</strong> and <strong>Java</strong>.</li>
-                <li>Created reusable test utilities, cross-browser validation runs, and integrated test reports.</li>
-                <li>Performed manual exploratory testing, defect lifecycle tracking, and release sign-offs for enterprise features.</li>
+                <li>Acquired in-depth knowledge of the Therap domain, including its use cases, applications, and key stakeholders.</li>
+                <li>Responsible for designing and executing test cases to identify software defects and performance issues.</li>
+                <li>Collaborate closely with developers to validate bug fixes and ensure high product quality prior to release.</li>
+                <li>Authored and maintained comprehensive test case documentation for the Therap Authentication module.</li>
+                <li>Contributed to the test automation initiative by developing and reviewing <strong>Playwright</strong>-based automation frameworks in <strong>Java</strong>, approximately reducing regression testing time by 60%.</li>
+                <li>Work on <strong>AI Evals</strong>, formulate testing strategies, and establish quality benchmarks.</li>
               </ul>
             </div>
           </div>
@@ -1563,7 +1624,6 @@ footer a:hover {
     <section class="section" id="education">
       <div class="section-header">
         <div class="section-title">Education</div>
-        <div class="section-subtitle">Academic Background</div>
       </div>
       <div class="edu-list">
 
@@ -1597,7 +1657,6 @@ footer a:hover {
     <section class="section" id="contact">
       <div class="section-header">
         <div class="section-title">Contact</div>
-        <div class="section-subtitle">Get In Touch</div>
       </div>
       <div class="contact-block">
         <p class="contact-intro">
